@@ -34,7 +34,7 @@ const keys = ['changes', 'fixes', 'additions'];
  */
 
 class Patchlogs {
-  #posts /** @type {Array<PatchData>} */ = patchlogs;
+  #posts = /** @type {Array<PatchData>} */ patchlogs;
 
   get posts() {
     return Object.freeze(this.#posts);
