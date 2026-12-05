@@ -60,7 +60,7 @@ run_with_warp() {
     -e HUSKY=0
   )
   local var
-  for var in CI CI_TIMEOUT LOCAL_TIMEOUT; do
+  for var in CI CI_TIMEOUT LOCAL_TIMEOUT FORUM_FEED_FILE; do
     if [[ -n "${!var:-}" ]]; then
       docker_args+=(-e "${var}=${!var}")
     fi
@@ -68,6 +68,28 @@ run_with_warp() {
   docker_args+=("$NODE_IMAGE" bash -lc "$*")
 
   "${docker_args[@]}"
+}
+
+# Forum RSS is a Cloudflare JS challenge. A headed Chromium on the WARP
+# network clears it and writes the XML the scraper reads.
+fetch_feed() {
+  local pw_version image
+  pw_version="$(
+    cd "${WORKSPACE}" &&
+      node -e "process.stdout.write(JSON.parse(require('fs').readFileSync('node_modules/playwright-core/package.json','utf8')).version)"
+  )"
+  image="${PLAYWRIGHT_IMAGE:-mcr.microsoft.com/playwright:v${pw_version}-noble}"
+  echo "Fetching forum feed via ${image}"
+  docker run --rm \
+    --init \
+    --network "container:${WARP_CONTAINER}" \
+    --shm-size=1gb \
+    -v "${WORKSPACE}:/app" \
+    -w /app \
+    -e FORUM_FEED_FILE=/app/data/.forum-feed.xml \
+    -e FEED_HEADED=1 \
+    "$image" \
+    xvfb-run -a node build/fetch-feed.js
 }
 
 case "${1:-}" in
@@ -84,6 +106,8 @@ case "${1:-}" in
     trap cleanup EXIT
     start_warp
     wait_for_warp
+    FORUM_FEED_FILE=/app/data/.forum-feed.xml
+    fetch_feed
     run_with_warp "$@"
     ;;
   *)

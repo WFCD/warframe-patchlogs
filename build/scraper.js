@@ -1,12 +1,12 @@
+import { readFile } from 'node:fs/promises';
+
 import { load } from 'cheerio';
 
 import cache from '../data/patchlogs.json' with { type: 'json' };
 
+import feedUrl from './feed-url.js';
 import ProgressBar from './progress.js';
 import title from './title.js';
-
-/** Forum HTML is Cloudflare-blocked; RSS feed is reachable (e.g. via WARP in CI). */
-const feedUrl = 'https://forums.warframe.com/forum/3-pc-update-notes.xml';
 
 const fetchHeaders = {
   'user-agent':
@@ -89,6 +89,22 @@ class Scraper {
     return res.text();
   }
 
+  /**
+   * CI captures the feed in a browser (`FORUM_FEED_FILE`) because Cloudflare
+   * serves a JS challenge that `fetch()` cannot complete.
+   * @returns {Promise<string>} RSS document
+   */
+  async #loadFeed() {
+    const feedFile = process.env.FORUM_FEED_FILE;
+    if (!feedFile) return this.#fetch(feedUrl);
+
+    const xml = await readFile(feedFile, 'utf8');
+    if (!/<rss[\s>]/i.test(xml) || !/<item[\s>]/i.test(xml)) {
+      throw new Error(`Feed file is not RSS: ${feedFile}`);
+    }
+    return xml;
+  }
+
   // eslint-disable-next-line valid-jsdoc -- optional callback; valid-jsdoc chokes on union/optional forms
   /**
    * Fetch RSS feed and parse new (uncached) posts from item descriptions.
@@ -96,7 +112,7 @@ class Scraper {
    * @returns {Promise<number>} number of feed items seen
    */
   async scrapeFeed(afterEach) {
-    const xml = await this.#fetch(feedUrl);
+    const xml = await this.#loadFeed();
     const $ = load(xml, { xmlMode: true });
     const items = $('item').toArray();
 
