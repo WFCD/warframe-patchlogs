@@ -76,7 +76,7 @@ async function main() {
       timezoneId: 'America/Chicago',
     });
     await context.addInitScript(
-      'Object.defineProperty(navigator, "webdriver", { get: function () { return undefined; } });'
+      'Object.defineProperty(navigator, "webdriver", { get: function () { return undefined; } });',
     );
 
     const page = await context.newPage();
@@ -130,8 +130,8 @@ async function main() {
       const shot = outFile.replace(/\.xml$/, '-fail.png');
       await page.screenshot({ path: shot, fullPage: true }).catch(() => {});
       throw new Error(
-        `Browser feed fetch failed status=${lastStatus} title=${JSON.stringify(lastTitle)} ` +
-          `body=${JSON.stringify(snippet(lastBody))} shot=${shot}`
+        `Browser feed fetch failed status=${lastStatus} title=${JSON.stringify(lastTitle)} `
+        + `body=${JSON.stringify(snippet(lastBody))} shot=${shot}`,
       );
     }
   } finally {

@@ -105,7 +105,6 @@ class Scraper {
     return xml;
   }
 
-  // eslint-disable-next-line valid-jsdoc -- optional callback; valid-jsdoc chokes on union/optional forms
   /**
    * Fetch RSS feed and parse new (uncached) posts from item descriptions.
    * Historical posts stay in committed `data/patchlogs.json`; feed only carries ~25 latest.
@@ -123,7 +122,6 @@ class Scraper {
     this.posts.push(...cache);
     this.#postsBar = new ProgressBar('Parsing Posts', items.length, true);
 
-    // eslint-disable-next-line no-restricted-syntax
     for (const item of items) {
       const name = $(item)
         .find('title')

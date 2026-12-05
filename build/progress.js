@@ -7,7 +7,7 @@ const plain = (string) =>
   `${string.padEnd(24, ' ')}: ${chalk.green('[')}:bar${chalk.green(']')} :current/:total (:elapseds) :etas remaining `;
 const caching = (string) =>
   `${string.padEnd(24, ' ')}: ${chalk.yellow('[')}:bar${chalk.yellow(
-    ']'
+    ']',
   )} :current/:total (:elapseds) :etas remaining / :cachedc | :uncachedu`;
 
 /**
@@ -29,8 +29,8 @@ class Progress extends ProgressBar {
  */
 export default prod
   ? /** @type ProgressBar */ class {
-      interrupt() {}
+    interrupt() {}
 
-      tick() {}
-    }
+    tick() {}
+  }
   : Progress;

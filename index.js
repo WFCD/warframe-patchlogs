@@ -92,8 +92,6 @@ class Patchlogs {
               for (let j = i + 1; j < lines.length; j += 1) {
                 const subline = lines[i];
                 if (subline.endsWith(':')) {
-                  // eslint-disable-next-line no-param-reassign
-                  i += j - 1;
                   break;
                 } else {
                   changes.push(subline);
