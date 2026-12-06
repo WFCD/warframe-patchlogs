@@ -28,7 +28,7 @@
     "@commitlint/cli": "^21.0.1",
     "@commitlint/config-conventional": "^21.0.1",
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "@types/cheerio": "^1.0.0",
     "@types/progress": "^2.0.7",
     "c8": "^12.0.0",
