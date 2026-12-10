@@ -1,5 +1,15 @@
 [
   {
+    "name": "Tau: Hotfix 45.0.1",
+    "url": "https://forums.warframe.com/topic/1534954-tau-hotfix-4501/",
+    "date": "2026-12-09T22:07:29Z",
+    "imgUrl": "",
+    "additions": "",
+    "changes": "",
+    "fixes": "Changes:\nFixed players being unable to access Bounties in a certain section of the Tau quest if they used the Ringway to swap between hubs.\nFixed the Lastbloom Lounge doors not opening to Brysko if he fell off the map in an early stage of the Tau quest.\nFixed the door in an early stage of the Tau quest sometimes being blocked.\nFixed cases of player decorations not being (temporarily) removed during the first stage of the Tau quest, causing them to be blocked from accessing their Railjack segment.\nFixed players becoming stuck in the Navigation menu if they exited the Tau quest at a specific stage.\nFixed Albrecht Entrati having duplicate arms in a cinematic in the Tau quest.\nFixed host migrating before the Jeldrin & Zoff fight resulting in the arena doors never closing and the fight not triggering.\nFixed host migrating during the Jeldrin & Zoff fight causing them to become invisible and not properly use abilities.\nFixed host migrating during the execution cinematic of the Jeldrin & Zoff fight resulting in doors remaining permanently locked.\nFixed a crash after the host revives in the Ancient Thumper assassination mission.\nFixed a script error related to Kaithes in Perita.\nFixed cases of dropped fuel canisters in Convoy getting stuck in places where they can't be picked up.\nFixed a chance of a file path appearing after using a Three-Eyed Jester.\nFixed a script error that could sometimes cause a crash if a Squad joined a mission from different hubs in Tau.\nFixed a crash related to VFX.\nFixed a crash when opening the launcher.\nFixed Omnia Fissures not spawning in the Origin System.\nFor a list of known issues that are on our radar, visit our dedicated thread: https://forums.warframe.com/topic/1534579-known-issues-tau/\n",
+    "type": "Hotfix"
+  },
+  {
     "name": "Update 45: Tau",
     "url": "https://forums.warframe.com/topic/1534598-update-45-tau/",
     "date": "2026-12-09T16:03:31Z",
